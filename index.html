@@ -1,0 +1,805 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f5f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="姓名、桌号与称谓直接生成席签。预看折好效果，打印或保存 PDF。保留同名宾客，核对临时换桌，只补印改动。">
+<link rel="icon" href="data:,"><title>席签台 · 宴会席签与补印</title><style>/* Keep OFL.txt with this file. */
+:root { --taste-gap-figtree: normal; }
+.ts-title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: var(--taste-gap-figtree);
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("data:font/woff2;base64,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") format("woff2");
+}
+
+/* Align both values to one name. Label changes in words. Keep pairs together on phones. */
+.ts-audit {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(.875rem, 2.45vw, 2.5rem);
+  padding: var(--space) clamp(.5rem, 50% - 9rem, var(--space));
+  gap: 1.15rem var(--space);
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title tools"
+    "work work"
+    "scope actions";
+  margin-inline: auto;
+  max-inline-size: 75rem;
+}
+.ts-audit > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+.ts-audit :where(label, button, input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+:where(.ts-audit :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-audit > .title {
+  grid-area: title;
+  font-weight: 610;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);
+  align-self: center;
+}
+.ts-audit > .tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  justify-content: end;
+}
+.ts-audit > .work {
+  grid-area: work;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.ts-audit > .scope {
+  grid-area: scope;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.ts-audit > .actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  justify-content: end;
+}
+.ts-audit > .work > * {
+  display: grid;
+  grid-template-columns: 2fr 3fr 3fr;
+  gap: .75rem;
+  align-items: baseline;
+}
+.ts-audit > .work > * > * {
+  min-inline-size: 0;
+}
+@media (max-width: 810px) {
+  .ts-audit {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas:
+      "title"
+      "tools"
+      "work"
+      "scope"
+      "actions";
+    min-block-size: auto;
+  }
+  .ts-audit > .tools {
+    justify-content: start;
+    flex-direction: row;
+    align-items: center;
+  }
+  .ts-audit > .actions {
+    justify-content: start;
+    flex-direction: row;
+    align-items: center;
+  }
+  .ts-audit > .work > * {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .4rem;
+  }
+}
+.ts-audit {
+  font-family: "Figtree", system-ui, sans-serif;
+}
+.ts-audit > .title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: normal;
+}
+.ts-audit > .tools {
+  font-weight: 480;
+  letter-spacing: normal;
+}
+.ts-audit :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-audit [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+.ts-audit > .actions > .ts-button {
+  --ts-fill: var(--button-color, var(--mark, var(--ink, #18191c)));
+  --ts-label: var(--button-text, var(--paper, #fff));
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: .5em 1em;
+  appearance: none;
+  border: 0;
+  border-radius: .48em;
+  color: var(--ts-label);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ts-audit > .actions > .ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--ts-fill);
+  border-radius: inherit;
+}
+.ts-audit > .actions > .ts-button:focus-visible {
+  outline: 2px solid #131416;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ts-audit > .actions > .ts-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-audit > .actions > .ts-button::before {
+    transition: transform 230ms cubic-bezier(.23,1,.32,1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-audit > .actions > .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    transform: scale(1.025);
+  }
+}
+.ts-audit > .actions > .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+  transition-duration: 90ms;
+  transform: scale(.967);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-audit > .actions > .ts-button::before {
+    transition: none !important;
+  }
+}
+@media print {
+  .ts-audit > .actions > .ts-button {
+    color: black;
+    background: none;
+    border: 1px solid;
+  }
+  .ts-audit > .actions > .ts-button::before {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ts-audit > .actions > .ts-button {
+    color: ButtonText;
+    border: 1px solid;
+    background: ButtonFace;
+    padding-inline: 1em;
+  }
+  .ts-audit > .actions > .ts-button::before {
+    display: none;
+  }
+  .ts-audit > .actions > .ts-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .ts-audit > .actions > .ts-button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+:root{--paper:#fffefa;--page:#f4f3ef;--txt:#2b2726;--muted:#746d67;--rule:#e5e1da;--red:#862c43;--hover:#f4ece9;--tint:#fbf0ef;--ochre:#88531d;--green:#166053;--nav:64px;--radius:18px;--base:"Figtree","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Songti SC",STSong,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}html{font-size:15px;background:var(--page);scroll-padding-bottom:10rem;-webkit-text-size-adjust:100%}body{margin:0;color:var(--txt);font:500 1rem/1.46 var(--base);-webkit-font-smoothing:antialiased}
+[hidden],.ts-audit [hidden]{display:none!important}
+:where(h1,h2,h3,h4,p,div,button,input,ol,dd,dt,dl,svg){padding:0;margin:0}
+p+p{margin-top:.65rem}
+svg{flex:none;max-width:100%;display:block}
+button,input,select,textarea,a{color:inherit;font:inherit;letter-spacing:normal}
+a,button{touch-action:manipulation;cursor:pointer}
+a{text-decoration:none;color:var(--red)}a:hover{text-decoration:underline}
+button{background:none;border:1px solid transparent;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 .69rem;min-height:38px;font-weight:600;white-space:nowrap;line-height:1.32;transition:background .15s,color .15s,box-shadow .15s}
+button svg,a svg{width:18px;height:18px}
+.ts-audit button,dialog button{font:600 .96rem/1.33 var(--base)}
+button:hover{color:var(--red);background:var(--hover)}
+button:disabled{opacity:.49;cursor:default;pointer-events:none}
+button.outline{background:var(--paper);border-color:#d8d4cb;box-shadow:0 1px 1px #221a1410}
+button.outline:hover{border-color:#ae8c8c;background:#fdf6f1}
+button.soft{color:var(--red);background:var(--tint)}
+button.soft:hover{background:#f2dedb}
+html body .ts-button,html .ts-audit>.actions>.ts-button{background:var(--red);color:white;border:1px solid transparent;border-radius:10px;min-height:41px;padding:0 1.09rem;font-weight:650;box-shadow:0 1px 3px #52142c23}
+html body .ts-button:hover,html .ts-audit>.actions>.ts-button:hover{background:#681531}
+html .ts-audit>.actions>.ts-button:before,html .ts-audit>.actions>.ts-button:after{content:none}
+:focus-visible{outline:3px solid #895f1d;outline-offset:3px}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{border-color:#a24c5c;outline:none;box-shadow:0 0 0 3px #81213b16}
+input[type=checkbox]{accent-color:var(--red);width:17px;height:17px;cursor:pointer;flex:none}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;min-width:0;background:white;border:1px solid #d9d6ce;border-radius:9px;min-height:41px;padding:8px 11px;color:var(--txt);font:530 1.02rem/1.4 var(--base);box-shadow:0 1px 2px #37232106}
+input::placeholder,textarea::placeholder{color:#878078;font-weight:430}
+textarea{white-space:pre;resize:vertical;line-height:1.6!important}
+select{cursor:pointer;appearance:none;padding-right:29px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2369635b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+h2{font:720 1.09rem/1.3 var(--base)}h3{font:680 1rem/1.35 var(--base)}
+label{display:grid;gap:6px;min-width:0;color:#5f5953;font:560 .91rem/1.38 var(--base)}
+button[aria-pressed=true]{color:var(--red)}
+.sr{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+main.ts-audit{
+ --outer:clamp(16px,2.65vw,52px);--g:clamp(12px,1.26vw,24px);
+ padding:0 var(--outer) 17px;max-inline-size:1680px;margin:auto;gap:0 var(--g);
+ grid-template-areas:"title tools" "work work" "scope actions" "end end";
+ grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;align-items:center;
+ font-family:var(--base);font-weight:500;letter-spacing:0}
+.ts-audit>.title,.ts-audit>.tools{display:flex;align-items:center;gap:9px;justify-content:flex-start;min-height:81px;line-height:1.24}
+.ts-audit>.title{font-size:1rem;flex-wrap:nowrap}
+.title h1,.line{display:flex;align-items:center;gap:10px}
+.title h1{flex:none;font:810 1.62rem/1 var(--base);letter-spacing:.015em}
+.title .emblem{width:38px;height:38px}
+.divider{width:1px;height:24px;background:#d8d3ca;margin-inline:10px 3px}
+.ts-audit .title #event{font-size:1.12rem;max-width:410px;min-width:0;gap:10px;padding:0 6px;justify-content:start}
+#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#event svg{color:#767068;width:16px;height:16px}
+#edition,#example,.tag{display:inline-flex;width:fit-content;align-items:center;white-space:nowrap;border-radius:6px;padding:4px 7px;line-height:1.14;font-size:.8rem;font-weight:620;background:#e8e4dc;color:#60574e}
+#edition{background:#f4e2d3;color:#754315}
+.ts-audit>.tools{justify-content:flex-end;gap:9px;flex-wrap:nowrap}
+.tools button{min-height:40px}
+.tools #help,.tools #undo{color:var(--muted);padding:0 7px}
+.ts-audit>.work,.ts-audit>.work>.bench{min-width:0}
+.ts-audit>.work>.bench{--rail:clamp(294px,22.8vw,344px);display:grid;grid-template-columns:var(--rail) minmax(0,1fr) clamp(284px,21.9vw,328px);align-items:stretch;gap:var(--g)}
+.panel{min-width:0;background:var(--paper);border:1px solid #dfdcd5;box-shadow:0 3px 9px #55442b04;border-radius:var(--radius);overflow:hidden}
+.panelHead,.proofbar,.edTop,.edEnd,#end{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panelHead{padding:17px 16px 12px 19px;min-height:64px}
+.panelHead h2{display:flex;align-items:center;gap:9px}
+#total{font-weight:630;font-size:.91rem;color:var(--muted)}
+.panelHead button,#turn{min-height:34px;font-size:.88rem;padding:0 .64rem;gap:5px}
+.panelHead button svg,#turn svg{width:16px;height:16px}
+.list{display:flex;flex-direction:column}
+.filters{padding:0 15px 13px;display:grid;gap:12px}
+.search{position:relative}
+.search svg{width:17px;height:17px;position:absolute;left:12px;top:12px;stroke:#858078}
+.ts-audit #query{padding-left:37px;font-size:.95rem;background:#fbfaf7}
+.switch{display:flex;min-width:0;align-items:center;gap:2px;background:#eeede8;border-radius:10px;padding:3px}
+.ts-audit .switch button{flex:1 1 auto;min-height:31px;line-height:1;padding:0 8px;font:570 .91rem/1.24 var(--base);color:#69625b;border-radius:7px;gap:4px}
+.switch button:hover{background:#fff8}
+.switch button[aria-pressed=true]{background:white;color:#81273d;font-weight:690;box-shadow:0 1px 4px #4e3b2c20}
+.rosterList{flex:1 0 auto;height:0;min-height:306px;overflow:auto;scrollbar-width:thin;scrollbar-color:#cec8be transparent;border-block:1px solid var(--rule);padding:6px 9px;overscroll-behavior:contain}
+.rosterList .person{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:baseline;width:100%;min-height:57px;line-height:1.28;gap:3px 7px;padding:9px 11px;text-align:left;border:1px solid transparent}
+.person .nr{grid-row:span 2;align-self:center;font:560 .87rem/1.26 var(--base);color:var(--muted);font-variant-numeric:tabular-nums}
+.person strong,.person .table{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.person strong{font-size:1.02rem;font-weight:680;color:var(--txt)}
+.person .table{font-weight:480;font-size:.87rem;grid-column:2/-1;color:var(--muted)}
+.person .state{color:#6b625a;justify-self:end;font-size:.81rem}
+.person[aria-current=true]{border-color:#ecd2d4;background:#fbedea}
+.person[aria-current=true]::before{content:"";position:absolute;top:11px;bottom:11px;left:0;width:3px;background:var(--red);border-radius:5px}
+.person[aria-current=true] strong,.person[aria-current=true] .nr{color:var(--red)}
+.person:focus-visible{outline-offset:-3px}
+.tag.changed,.state.changed,.state.duplicate{color:#703a13;background:#fbebd6}
+.tag.added,.state.added{color:#135349;background:#e3f2e9}
+.tag.removed,.state.removed{color:var(--red);background:#f7e3e4}
+.paperWarn{display:flex;align-items:flex-start;gap:8px;color:#8b400b;line-height:1.5;font-size:.91rem}
+.paperWarn svg{flex:none;margin-top:2px;width:16px;height:16px}
+.addRow{padding:10px 14px;display:flex;justify-content:center}
+.addRow button{color:var(--red);width:100%}
+.focus{min-width:0;display:grid;grid-template-rows:minmax(375px,1fr) auto;gap:var(--g)}
+.proof{display:grid;grid-template-rows:auto minmax(270px,1fr) auto;background:#fffefa}
+.proofbar{padding:11px 16px;background:#fffefa}
+.proofbar .switch{min-width:231px}
+#turn{background:transparent}
+#turn:hover{background:var(--hover)}
+.stage{position:relative;overflow:hidden;min-height:clamp(268px,22vw,366px);border-block:1px solid #ded3c5;
+background:radial-gradient(ellipse at 29% 33%,#fff9ec70,transparent 57%),linear-gradient(127deg,#eae1d0,#f5ecdc 25%,#e5d6c1 61%,#e1cfb7)}
+.stage:before{content:"";position:absolute;inset:-1px;pointer-events:none;
+ background:linear-gradient(123deg,transparent 18%,#fffbefa8 19%,#fffbef85 22%,transparent 23%,transparent 56%,#8d806016 57%,#5f4f4110 62%,transparent 64%);filter:blur(7px)}
+.stage[data-mode=folded]{cursor:grab;touch-action:pan-y;user-select:none}
+.stage[data-mode=folded]:active{cursor:grabbing}
+.stage[data-mode=page],.stage[data-mode=flat]{background:#e9e6e0}
+#art{position:absolute;inset:5px 13px;display:flex;justify-content:center;align-items:center;isolation:isolate}
+#art svg{height:100%;width:100%;display:block;overflow:visible}
+.stage:not([data-mode=folded]) #art{inset:22px 50px}
+.stage:not([data-mode=folded]) #art svg{object-fit:contain;filter:drop-shadow(0px 4px 7px #32200b1f)}
+.stage .empty{max-width:350px;text-align:center;text-wrap:balance}
+#ruler,#previewStatus{position:absolute;bottom:13px;right:15px;color:#5b483a;font-weight:520;font-size:.84rem;pointer-events:none}
+#previewStatus{right:auto;left:15px}
+.previewFoot{display:flex;align-items:center;justify-content:center;gap:11px;min-height:44px;padding-block:2px}
+.previewFoot button{padding:0 9px;min-height:32px}
+#position{font-size:.92rem;color:#544e48;font-weight:560;max-width:78%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center}
+.editor{padding:15px 19px;min-height:191px}
+.edTop h2{display:inline-flex;align-items:center;gap:9px}
+.edTop button{min-height:30px;font-size:.9rem;color:var(--muted);gap:5px;padding:0 5px}
+.edTop button svg{width:16px;height:16px}
+.edTop .no{font-size:.88rem;color:var(--muted);font-weight:540}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trio{display:grid;grid-template-columns:1fr .85fr 1fr;gap:11px}
+#edit .trio{margin-top:12px}
+.edEnd{margin-top:14px;flex-wrap:wrap;gap:9px;font-size:.93rem}
+.edEnd .actionsRow{display:flex;gap:5px;flex-wrap:wrap}
+.edEnd .actionsRow button{font-size:.88rem;min-height:32px}
+.edEnd .before{color:#63584c;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.edEnd del{color:var(--muted);text-decoration:line-through #a7675a}
+.edEnd strong{color:var(--red)}
+.edEnd svg{height:15px;width:15px}
+#dupe{margin-top:10px;display:flex;align-items:center;gap:5px;font-size:.9rem;color:#755125}
+#dupe button{color:#85551c;font-size:.89rem;padding:0 4px;min-height:30px;text-decoration:underline;text-underline-offset:3px}
+#dupe svg{width:16px;height:16px}
+
+
+#resetDesign{background:transparent;color:var(--muted)}
+.design .panelHead{padding:14px 16px 10px 18px}
+.paperTools{display:flex;flex-direction:column;padding:0 18px 19px;gap:15px}
+#themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#themes button{display:grid;padding:5px 4px;gap:6px;background:white;border:1px solid #e3e0d9;font-size:.83rem;border-radius:9px;color:#5b534c}
+#themes button[aria-pressed=true]{color:var(--red);outline:2px solid var(--red);outline-offset:-2px;background:#fdf7f1;font-weight:670}
+#themes button svg{width:100%;max-height:45px;height:auto}
+.paperTools .kind button{padding:0 5px;font-size:.88rem}
+.ts-audit .unit{display:block;position:relative}
+label .unit em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:500 .84rem/1 var(--base);color:#766d65;pointer-events:none}
+html .ts-audit .unit input{padding:9px 38px 9px 11px;font-weight:600}
+.fields input,.fields select{font:600 1rem/1.2 var(--base)}
+.printMarks{color:var(--red);font-weight:560;justify-content:start;min-height:29px;padding:0;width:fit-content}
+.rule{height:1px;background:var(--rule)}
+.toggles{display:flex;flex-wrap:wrap;gap:10px 14px;margin-block:2px}
+.toggles label,.tick{display:flex;align-items:center;gap:7px;cursor:pointer}
+#yield{background:#f2f1eb;border-radius:12px;padding:12px 14px;display:grid;gap:5px}
+#yield strong{font-size:1.02rem;color:#332e27;font-weight:690}
+#yield p{font-size:.87rem;line-height:1.44;color:#635a54}
+#yield .problem{color:var(--red)}
+#yield button{min-height:30px;justify-content:start;color:var(--red);font-size:.9rem;padding:2px 0}
+.ts-audit>.scope,.ts-audit>.actions{margin-top:17px;min-height:64px;background:#fffefa;border:1px solid #dfdcd5;border-radius:14px;align-content:center;display:flex;gap:12px;align-items:center;padding:10px 16px}
+.ts-audit>.actions{padding-inline:10px;gap:8px}
+#scope button{display:inline-flex;min-height:33px;padding:0 .37rem;color:var(--red);font-weight:640;font-size:.94rem}
+#scope .num{font-size:1.26rem;font-weight:750;margin-right:3px}
+#scope span{color:var(--muted);font-size:.93rem}
+#scope b{font-weight:620}
+#scope .highlight{color:var(--red)}
+#scope .divider{margin-inline:3px}
+#history{min-height:41px}
+#compact{display:none}
+#end{grid-area:end;margin:13px 2px 0;color:var(--muted);font-size:.85rem;flex-wrap:wrap}
+#end>div,#end a,#end button{display:flex;align-items:center;gap:6px;font-size:inherit;color:var(--muted)}
+#end button,#end a{padding:0 6px;min-height:29px}
+#end button svg,#end a svg{height:15px;width:15px}
+#end a:hover,#end button:hover{color:var(--red)}
+.empty{color:var(--muted);font-size:1rem;display:grid;place-items:center;align-content:center;gap:15px;padding:24px;text-align:center}
+.empty button{color:var(--red)}
+#toast{position:fixed;z-index:55;bottom:max(28px,env(safe-area-inset-bottom));background:#34292b;color:white;box-shadow:0 6px 25px #30132130;left:50%;transform:translateX(-50%);border-radius:13px;padding:13px 19px;width:max-content;max-width:90%;font-size:.99rem}
+dialog{padding:0;background:#fffefa;border:1px solid var(--rule);border-radius:21px;box-shadow:0 30px 105px #25131944;max-height:92dvh;width:min(566px,calc(100% - 26px));max-width:96vw;color:var(--txt);overflow:hidden}
+dialog.wide{width:min(758px,calc(100% - 26px))}
+dialog::backdrop{background:#21181e64;backdrop-filter:blur(3.5px)}
+dialog form{display:grid;max-height:calc(92dvh - 3px);grid-template-rows:auto minmax(0,1fr) auto auto}
+dialog .dtop,.dbot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 21px;border-bottom:1px solid var(--rule)}
+dialog .dtop h2{font-size:1.26rem}
+dialog #close{min-height:34px;padding:0 6px}
+.dbot{border-top:1px solid var(--rule);border-bottom:none;justify-content:end;padding-block:14px}
+#inner{min-width:0;overflow:auto;overscroll-behavior:contain;padding:20px 23px 23px;display:flex;flex-direction:column;gap:16px;font-size:1rem;line-height:1.6;overflow-wrap:anywhere;scrollbar-width:thin}
+#inner>*{flex:0 0 auto;min-width:0}
+#inner p{margin:0}#inner .tip{font-size:.92rem;color:#6a625b}
+#inner h3{margin-bottom:-10px}
+#inner input,#inner textarea,#inner select{font-size:1.02rem}
+.info{display:block;padding:13px 15px;color:#613440;background:var(--tint);border-radius:11px;overflow-wrap:anywhere}
+.info.danger{background:#f9eddb;color:#80471c}
+#warning:not(:empty){margin:0;padding:10px 22px;background:#fff1e6;color:#a03318;max-height:20vh;overflow:auto;font-size:.95rem}
+#warning:empty{display:none}
+#inner details{font-size:.94rem}
+#inner details p{white-space:pre-wrap;font-size:.77rem;line-height:1.5}
+summary{cursor:pointer}
+#inner .group{display:grid;gap:10px}
+#inner .mini{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#inner .mini p{margin:0}
+#inner .mini button{font-size:.91rem;min-height:30px}
+#inner .changes{max-height:43dvh;overflow:auto;display:grid;gap:4px}
+.changes button{display:grid;grid-template-columns:45px 1fr 17px 1fr 58px;white-space:normal;gap:10px;align-items:center;padding:9px;border:1px solid var(--rule);border-radius:10px;text-align:left;background:white}
+.changes button:hover{background:#fbf1ea}
+.changes button>span{min-width:0}
+.changes .nm{display:block;font-size:1.02rem;overflow-wrap:anywhere}
+.changes .meta{display:block;color:#6e605b;font-size:.88rem;font-weight:480}
+.checkHead{display:flex;align-items:center;gap:13px;justify-content:flex-start}
+.checkHead strong{color:var(--red);font-size:1.28rem}
+.smallGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sheetProof{display:grid;gap:12px;grid-template-columns:40% 1fr;align-items:start}
+.sheetProof>div:first-child{background:#eae5dc;padding:9px;border-radius:9px;min-width:0}
+.sheetProof svg{height:auto;max-height:246px;max-width:100%;display:block;filter:drop-shadow(0 3px 3px #42332c12);margin:auto}
+.sheetProof .checkHead{display:block}
+.sheetProof .info{font-size:.93rem}
+button.danger{color:#9a2940}
+#inner .archiveBtn{justify-content:start;padding:15px;white-space:normal;text-align:left;line-height:1.52}
+@media(min-width:1480px){
+ .ts-audit>.work>.bench{--rail:clamp(330px,22vw,369px)}
+ .paperTools{padding:4px 20px 20px;gap:18px}
+ .editor{min-height:205px;padding:20px 24px}
+}
+@media(min-width:1001px) and (max-width:1170px){
+ main.ts-audit{--outer:14px;--g:11px}
+ .ts-audit>.work>.bench{--rail:252px;grid-template-columns:var(--rail) minmax(0,1fr) 259px}
+ .panelHead{padding:12px}
+ .paperTools{padding:0 13px 15px}
+ .filters{padding-inline:12px}
+ #scope{gap:5px;padding:10px 9px}
+ #scope span{font-size:.86rem}
+ .editor{padding:12px 13px}
+ .ts-audit>.tools{gap:5px}
+ .edEnd{gap:5px}
+ #turn{font-size:.85rem}
+}
+@media(max-width:1000px){
+ html{font-size:15px}
+ main.ts-audit{--outer:16px;--g:12px;padding-bottom:calc(92px + env(safe-area-inset-bottom));grid-template-areas:"title tools" "work work" "scope scope" "actions actions" "end end";grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto}
+ .title,.tools{min-height:69px!important}
+ .ts-audit>.tools{gap:6px}
+ #printTop{display:none}
+ .ts-audit>.work>.bench{grid-template-columns:minmax(0,1fr) minmax(263px,34%);align-items:start}
+ .focus{grid-column:1;grid-row:1;min-width:0}
+ .bench .list,.bench .design{grid-column:2;grid-row:1}
+ main:not([data-panel=design]) .design,main[data-panel=design] .list{display:none}
+ .rosterList{height:434px}
+ .tools #undo span,.tools #help span{display:none}
+ #scope{margin-top:13px;min-height:49px}
+ .ts-audit>.actions{margin-top:9px;justify-content:end;background:transparent;border:none;padding:0;min-height:41px}
+ #compact{display:flex;position:fixed;z-index:32;left:0;bottom:0;right:0;padding:9px max(14px,3.6vw) calc(9px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:10px;background:#fffefaef;backdrop-filter:blur(12px);border-top:1px solid var(--rule);box-shadow:0 -3px 17px #28131c06}
+ #compact .switch{width:100%;max-width:485px}
+ #compact .switch button{min-height:37px}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .paperTools{padding:0 14px 15px}
+ .toggles{gap:9px;font-size:.89rem}
+}
+@media(max-width:725px){
+ main.ts-audit{--outer:12px;--g:11px;display:flex;flex-direction:column;gap:0;min-width:0;align-items:stretch}
+ main.ts-audit>.title{gap:6px;min-height:62px!important;padding-right:127px}
+ main.ts-audit.pro>.title{padding-right:178px}
+ main.ts-audit>.title #edition{display:none!important}
+ main.ts-audit>.title .divider{display:none}
+ main.ts-audit>.title .emblem{width:30px;height:30px}
+ main.ts-audit>.title h1{font:790 1.33rem/1.15 var(--base);gap:7px}
+ .ts-audit .title #event{font-size:.94rem;gap:4px;padding:0 2px}
+ #event svg{width:14px;height:14px}
+ #example{display:none!important}
+ .ts-audit>.tools{position:absolute;top:0;right:12px;min-height:62px!important;gap:2px}
+ .tools #undo,.tools #help,.tools #project,.tools #files{font-size:.89rem;min-height:35px;padding:0 7px}
+ .tools #project svg,.tools #files svg{display:none}
+ .ts-audit>.work>.bench{display:flex;flex-direction:column;width:100%;gap:12px;align-items:stretch}
+ .ts-audit>.work>.bench>.focus{order:0;display:flex;flex-direction:column;gap:11px}
+ .bench>.list,.bench>.design{order:1}
+ .proofbar{padding:9px 12px;gap:6px}
+ .proofbar .switch{min-width:0;flex:1;max-width:240px;gap:0}
+ .ts-audit .proofbar .switch button{padding:0 6px}
+ .proof{grid-template-rows:auto auto auto}
+ .stage{min-height:0;height:clamp(215px,65vw,354px)}
+ #art{inset:3px 5px}
+ .stage:not([data-mode=folded]) #art{inset:12px 38px 24px}
+ #ruler,#previewStatus{font-size:.77rem;bottom:6px;right:11px}
+ #previewStatus{left:11px;right:auto}
+ .previewFoot{min-height:39px;gap:2px}
+ #turn{padding:0 3px;gap:4px}
+ .editor{min-height:0;padding:13px 14px}
+ #edit .trio{margin-top:10px;gap:8px}
+ .edEnd{gap:7px;margin-top:10px}
+ #dupe{margin-top:4px}
+ .edEnd .actionsRow button{min-height:34px}
+ .tools button,.list button,.paperTools button,#inner button,#edit button{touch-action:manipulation}
+ .ts-audit input:not([type=checkbox]),.ts-audit #query,.ts-audit select,#inner :is(input,select,textarea){font-size:16px}
+ .ts-audit #edit input:not([type=checkbox]){padding:8px 7px}
+ #scope{gap:6px 10px;padding:12px;justify-content:space-between}
+ #scope .divider{display:none}
+ #scope button{padding:0 3px}
+ .ts-audit>.actions{justify-content:space-between}
+ .ts-audit>.actions button{flex:1 1 auto}
+ #history{padding:0 7px}
+ #end{margin-top:16px;font-size:.87rem;gap:7px}
+ #end>div{gap:15px}
+ .panelHead{padding:13px 15px 11px}
+ .rosterList{height:min(58vh,495px);min-height:253px}
+ #inner{padding:15px 16px 18px;line-height:1.52}
+ .trio{gap:8px}
+ .sheetProof{grid-template-columns:1fr}
+ .sheetProof svg{max-height:199px;width:auto}
+ dialog{border-radius:16px}
+ .dbot,dialog .dtop{padding:13px 15px}
+ .changes button{grid-template-columns:32px 1fr 15px 1fr;gap:7px}
+ .changes .tag{grid-column:1/-1}
+}
+@media(max-width:365px){
+ .ts-audit>.tools{right:7px}
+ main.ts-audit{--outer:8px}
+ main.ts-audit>.title{padding-right:112px}
+ main.ts-audit.pro>.title{padding-right:151px}
+ .tools #help,.tools #undo{padding:0 5px}
+ .tools #files,.tools #project{padding:0 6px}
+ .ts-audit .proofbar .switch button{font-size:.84rem;padding:0 4px}
+ .edTop h2{font-size:1rem}
+ .trio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .trio>label:last-child{grid-column:span 2}
+ #compact{padding-inline:8px;gap:6px}
+ .ts-audit #printMobile{padding:0 10px}
+ .ts-audit .switch button{padding:0 6px}
+ .ts-audit .actions #patch{padding-inline:7px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:white}body>:not(#printOut):not(#paperHint){display:none!important}body>#paperHint[hidden]{display:block!important;padding:15mm;color:#333}body:has(#printOut)>#paperHint{display:none!important}}
+
+
+html .ts-audit>.actions>.ts-button{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center}
+#edit .info{margin-top:15px}
+.ts-audit #end a,#end button{min-height:33px}
+@media(max-width:365px){html .ts-audit>.title h1{font-size:1.13rem;gap:4px}#event{font-size:.85rem!important}.ts-audit .title #event svg{display:none}.ts-audit .actions button{font-size:.86rem;gap:4px}}
+@media(max-width:725px){main.ts-audit.pro>.title{padding-right:174px}.tools #files,.tools #project{gap:3px}main.ts-audit.pro .tools #project{gap:0}}
+@media(max-width:365px){main.ts-audit.pro>.title{padding-right:157px}}
+@media (max-width:1000px){#listBox,#designBox{scroll-margin-top:12px}}
+@media print{html body:has(#printOut)>#paperHint[hidden]{display:none!important}html,body{background:#fff!important}}
+
+.person .state.changed,.person .state.duplicate{color:#753d0c}.person .state.added{color:#134b40}.person .state.removed{color:#711f36}
+#previewStatus,#ruler{color:#4d3f2d;text-shadow:0 1px 2px #fffaedab}
+.rosterList{scroll-padding-block:8px}
+@media(max-width:725px){#previewStatus,#ruler{padding:1px 4px;border-radius:4px;background-color:#f3ebdaaf}}
+.person[aria-current=true] .table,.person[aria-current=true] .nr{color:#5b4c47}
+.rosterList{scrollbar-gutter:stable}
+@media(max-width:725px){#previewStatus{max-width:59%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+</style></head>
+<body>
+<main class="ts-audit">
+<header class="title"><h1><svg class="emblem" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#843246" rx="12"/><path d="M8 29 15 12H30L23 29ZM23 29H35L30 12" stroke="#fffaf2" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 22 17 18H23L21 22Z" fill="#f4dba6"/></svg>席签台</h1>
+<span id="edition" hidden>专业版</span><span class="divider"></span><button id="event" title="修改宴席名称"><span id="title">冬日团圆宴</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button><span id="example">示例</span></header>
+<nav class="tools" aria-label="席签文件">
+<button id="undo" disabled aria-label="撤销" title="撤销"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>撤销</span></button><button id="help" title="用法" aria-label="用法"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>用法</span></button>
+<button id="project" class="outline"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg><span>新建</span></button>
+<button id="files" class="outline" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>文件</button>
+<button class="ts-button" id="printTop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印 / 存 PDF</button>
+</nav>
+<section class="work">
+<div class="bench">
+ <aside class="list panel" id="listBox">
+  <div class="panelHead"><h2>宾客名单 <span id="total">12</span></h2><button id="paste" class="soft"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>粘贴名单</button></div>
+  <div class="filters"><label class="search"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="query" type="search" autocomplete="off" placeholder="姓名、桌号或编号" aria-label="搜索姓名、桌号或编号"></label>
+  <div class="switch roster" role="group" aria-label="筛选名单"><button id="all">全部</button><button id="diff">有变动</button><button id="sameName">同名</button></div></div>
+  <div class="rosterList" id="people" aria-label="选择席签"></div>
+  <div class="addRow"><button id="add"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>添加宾客</button></div>
+ </aside>
+ <div class="focus">
+  <div class="proof panel">
+   <div class="proofbar"><div class="switch display" role="group" aria-label="切换预览"><button id="folded">折好</button><button id="flat">展开</button><button id="page">整张纸</button></div><button id="turn" class="soft"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg><span>看背面</span></button></div>
+   <div class="stage" id="stage" data-mode="folded"><div id="art"></div><div id="previewStatus"></div><div id="ruler"></div></div>
+   <div class="previewFoot"><button id="prev" aria-label="上一张"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="position"></span><button id="next" aria-label="下一张"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <div class="panel editor" id="edit"></div>
+ </div>
+ <aside class="design panel" id="designBox">
+  <div class="panelHead"><h2>纸样设置</h2><button id="resetDesign" title="还原纸样"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>还原</button></div>
+  <div class="paperTools">
+   <div id="themes" role="group" aria-label="卡面样式"></div>
+   <div class="switch kind" role="group" aria-label="折法"><button id="kindFold">对折</button><button id="kindTent">三角立卡</button><button id="kindFlat">单面</button></div>
+   <div class="fields" id="sizes"></div>
+   <button class="printMarks" id="measure"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>打印 100 mm 校准尺</button>
+   <div class="rule"></div>
+   <div class="fields"><label>纸张<select id="paper"><option>A4</option><option>A3</option><option>Letter</option></select></label>
+   <label>方向<select id="dir"><option value="auto">自动</option><option value="portrait">纵向</option><option value="landscape">横向</option></select></label></div>
+   <div class="fields" id="margins"></div>
+   <div class="toggles"><label><input type="checkbox" id="marks">裁线和折线</label><label><input type="checkbox" id="serial">显示编号</label></div>
+   <div id="yield"></div>
+  </div>
+ </aside>
+</div>
+</section>
+<div class="scope" id="scope"></div>
+<div class="actions" id="actions"><button id="history" class="outline"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></svg><span>记录已印版本</span></button><button class="ts-button" id="patch"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>仅补印</button></div>
+<div class="compact" id="compact"><div class="switch" role="group" aria-label="工作区"><button id="guestsTab">宾客</button><button id="designTab">纸样</button><button id="diffTab">改动</button></div><button id="printMobile" class="ts-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>打印</button></div>
+<footer id="end"><span>名单只在本机处理。关闭页面前请留存需要的文件。</span><div><button id="demo"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>恢复示例</button><a id="offline" download="Xiqiantai-1.0.zip" href="Xiqiantai-1.0.zip"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>通用离线包</a></div></footer>
+</main>
+<dialog id="dialog" aria-labelledby="heading"><form id="form" method="dialog" novalidate><div class="dtop"><h2 id="heading"></h2><button type="button" id="close" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="inner"></div><p id="warning" role="alert"></p><div class="dbot"><button id="cancel" type="button">取消</button><button type="submit" class="ts-button" id="ok">应用</button></div></form></dialog>
+<input type="file" id="archive" hidden accept="application/json,.json">
+<div id="toast" role="status" hidden></div><div class="sr" id="live" aria-live="polite"></div>
+<div id="paperHint" hidden>请回到席签台，选择「打印 / 存 PDF」生成纸样。</div>
+<script>(()=>{var Ot=Object.defineProperty;var Nt=(e,t)=>{for(var n in t)Ot(e,n,{get:t[n],enumerable:!0})};var de={check:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',plus:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',minus:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>',x:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',arrowLeft:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',arrowRight:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',arrowRightLeft:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',search:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>',pencil:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>',circleHelp:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',filePlus:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg>',fileDown:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>',fileUp:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>',fileText:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',folderOpen:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>',trash2:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',undo2:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>',userRoundPlus:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>',printer:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',rotateCcw:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',rotate3d:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg>',slidersHorizontal:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>',triangleAlert:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',copyPlus:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="15" x2="15" y1="12" y2="18"/><line x1="12" x2="18" y1="15" y2="15"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',armchair:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>',clipboardPaste:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',save:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>',chevronDown:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',squareArrowOutUpRight:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg>',swatchBook:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M 7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg>',userRound:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',ban:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.929 4.929 19.07 19.071"/><circle cx="12" cy="12" r="10"/></svg>',history:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',clipboardList:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>',ruler:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>',checkCheck:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>',origami:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12V4a1 1 0 0 1 1-1h6.297a1 1 0 0 1 .651 1.759l-4.696 4.025"/><path d="m12 21-7.414-7.414A2 2 0 0 1 4 12.172V6.415a1.002 1.002 0 0 1 1.707-.707L20 20.009"/><path d="m12.214 3.381 8.414 14.966a1 1 0 0 1-.167 1.199l-1.168 1.163a1 1 0 0 1-.706.291H6.351a1 1 0 0 1-.625-.219L3.25 18.8a1 1 0 0 1 .631-1.781l4.165.027"/></svg>',rows3:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></svg>',sparkle:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>',panelLeft:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>',fileCheck2:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></svg>',archiveRestore:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h2"/><path d="M20 8v11a2 2 0 0 1-2 2h-2"/><path d="m9 15 3-3 3 3"/><path d="M12 12v9"/></svg>',listChecks:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>',download:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>',notebookText:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/></svg>',arrowDownToLine:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>',settings2:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>',bookOpenCheck:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V7"/><path d="m16 12 2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/></svg>',settings:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>',chevronLeft:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',chevronRight:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',layoutGrid:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',scanLine:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>',idCard:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>',circleAlert:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',squarePen:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>',folderClock:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14v2.2l1.6 1"/><path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2"/><circle cx="16" cy="16" r="6"/></svg>',bookUser:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></svg>',fileSpreadsheet:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>',ellipsis:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>'};var We={};Nt(We,{applyList:()=>Ye,blank:()=>Ie,cell:()=>Ze,changes:()=>xe,check:()=>v,checkDoc:()=>ve,cnDir:()=>te,defaults:()=>ce,demo:()=>De,guest:()=>ee,idText:()=>ke,labels:()=>W,layout:()=>A,lengths:()=>Ge,lim:()=>he,mark:()=>Ae,mm:()=>S,num:()=>Xe,outline:()=>$e,readRows:()=>Ke,settings:()=>we,sheets:()=>Je,text:()=>T});var he=e=>e?500:24,Je={A4:[2100,2970],A3:[2970,4200],Letter:[2159,2794]},ce=()=>({paper:"A4",dir:"auto",w:900,h:450,base:260,flap:100,margin:80,gap:30,kind:"fold",theme:"wine",serial:!1,marks:!0}),W={name:"姓名",table:"桌号",role:"称谓",title:"宴席名称"},Ge={name:48,table:18,role:40,title:36};function v(e,t){if(!e)throw Error(t)}function T(e,t){v(typeof e=="string","请检查"+W[t]+"格式");let n=e.trim().normalize("NFC");return v(!/[\u0000-\u001f\u007f-\u009f\u200b\u202a-\u202e\u2066-\u2069\ufeff\u2028\u2029]/u.test(n),"请去掉"+W[t]+"中的换行、制表或不可见控制符"),v(t!=="name"||n.length,"请填写姓名"),v(Array.from(n).length<=Ge[t],W[t]+"最多 "+Ge[t]+" 个字"),n}function Xe(e,t,n,r="尺寸"){v(/^\d{1,4}(\.\d)?$/.test(String(e).trim()),r+"可填整数或一位小数，单位毫米");let o=Math.round(Number(e)*10);return v(o>=t&&o<=n,r+"应在 "+t/10+" 到 "+n/10+" 毫米之间"),o}function we(e){for(let[t,n]of Object.entries({paper:Object.keys(Je),dir:["auto","portrait","landscape"],kind:["fold","tent","flat"],theme:["wine","leaves","type"],serial:[!0,!1],marks:[!0,!1]}))v(n.includes(e[t]),"不识别此纸样选项");for(let[t,n,r]of[["w",450,3750],["h",230,2300],["margin",40,250],["gap",10,160],["base",150,1500],["flap",60,180]])v(Number.isSafeInteger(e[t])&&e[t]>=n&&e[t]<=r,"请核对纸样尺寸范围");return e.kind==="tent"&&(v(e.base<2*e.h,"三角底宽需小于卡面高度的两倍"),v(e.base<=1.6*e.h,"底宽过大会压低卡面，请缩到 "+Math.floor(e.h*1.6)/10+" 毫米以内"),v(e.flap<e.h,"粘边需要短于卡面高度")),Object.fromEntries(Object.keys(ce()).map(t=>[t,e[t]]))}function A(e){we(e);let t=e.w,n=e.h*(e.kind==="flat"?1:2)+(e.kind==="tent"?e.base+e.flap:0),r=e.gap,o=e.margin,[i,s]=Je[e.paper],l=[[i,s,"portrait"],[s,i,"landscape"]].map(([c,m,f])=>{let x=Math.floor((c-2*o+r)/(t+r)),k=Math.floor((m-2*o+r)/(n+r)),g=x*k,w=(c-x*(t+r)+r)/2,b=(m-k*(n+r)+r)/2;return{W:c,H:m,dir:f,cols:x,rows:k,per:g,dx:w,dy:b,w:t,h:n,g:r}}),d=l.slice().sort((c,m)=>m.per-c.per)[0],h=e.dir==="auto"?d:l.find(c=>c.dir===e.dir);return{...h,best:d.dir,bestPer:d.per,shift:e.dir!=="auto"&&d.per>h.per}}function Ze(e,t){v(e.per>0&&Number.isSafeInteger(t)&&t>=0,"纸张放不下，先减小尺寸");let n=t%e.per;return{x:e.dx+n%e.cols*(e.w+e.g),y:e.dy+Math.floor(n/e.cols)*(e.h+e.g),page:Math.floor(t/e.per)+1}}function ee(e){return v(e&&Number.isSafeInteger(e.id)&&e.id>0&&e.id<=9999999,"席签编号无效"),{id:e.id,name:T(e.name,"name"),table:T(e.table??"","table"),role:T(e.role??"","role")}}function ve(e,t){v(e&&e.format==="xiqiantai/1","请选择席签台 1.0 存档");let n=i=>{v(i&&Array.isArray(i.guests)&&i.guests.length<=he(t),"名单超出本版本人数上限");let s=i.guests.map(ee);return v(new Set(s.map(l=>l.id)).size===s.length,"有重复编号，未替换原内容"),{title:T(i.title,"title"),guests:s,design:we(i.design)}},r=e.saved?n(e.saved):null,o=n(e);return v(Number.isSafeInteger(e.next)&&e.next>0&&e.next<=1e7&&[...o.guests,...r?.guests??[]].every(i=>i.id<e.next),"存档中的编号顺序有误"),{format:"xiqiantai/1",...o,saved:r,next:e.next}}function Ie(e=""){return{format:"xiqiantai/1",title:e,guests:[],saved:null,design:ce(),next:1}}function Ae(e){e.saved={title:e.title,guests:e.guests.map(t=>({...t})),design:{...e.design}}}function De(){let e=Ie("冬日团圆宴");return e.guests=[["苏晓","01 桌","主持人"],["程遥","01 桌","摄影师"],["孟晴","01 桌",""],["许新禾","01 桌",""],["程遥","02 桌","制片人"],["施南","02 桌",""],["纪帆","02 桌",""],["郑一苇","02 桌",""],["周冉","03 桌",""],["王安宁","03 桌",""],["方晴川","03 桌",""],["沈舟","03 桌",""]].map(([t,n,r])=>ee({id:e.next++,name:t,table:n,role:r})),Ae(e),e.guests[4].table="03 桌",e.guests.splice(9,1),e.guests.push(ee({id:e.next++,name:"陆遥",table:"02 桌",role:"嘉宾"})),e}function $e(e){if(!e)return"";let t=e.design;return JSON.stringify([e.title,t.w,t.h,t.theme,t.kind,t.kind==="tent"?[t.base,t.flap]:null,t.serial])}function xe(e){let t=new Map((e.saved?.guests||[]).map(l=>[l.id,l])),n=new Map,r=e.saved!==null&&$e(e.saved)!==$e(e);for(let l of e.guests)n.set(l.name,1+(n.get(l.name)??0));let o=e.guests.map(l=>{let d=t.get(l.id);t.delete(l.id);let h=d?["name","table","role"].filter(m=>l[m]!==d[m]):[],c=e.saved?d?h.length||r?"changed":"same":"added":"pending";return{row:l,old:d,status:c,keys:h,style:!!d&&r,duplicate:n.get(l.name)>1}}),i=Array.from(t.values()).map(l=>({row:l,old:l,status:"removed",keys:[],style:!1,duplicate:!1})),s=o.filter(l=>l.status!=="same");return{current:o,withdrawn:i,dirty:s,updates:[...s,...i],all:[...o,...i],repeats:o.filter(l=>l.duplicate),style:r,changed:o.filter(l=>l.status==="changed").length,newCount:o.filter(l=>l.status==="added").length}}var ke=e=>String(e).padStart(3,"0"),S=e=>String(e/10);function te(e){return e==="landscape"?"横向":"纵向"}function Ye(e,t,n,r){v(["new","append","replace"].includes(n),"导入方式无效"),v(t.length>0,"名单是空的"),n==="replace"&&v(r,"按编号更新需要专业版");let o=new Set([...e.guests,...e.saved?.guests||[]].map(h=>h.id)),i=new Set,s=n==="new"?1:e.next,l=t.map(({id:h,...c},m)=>{let f=s;return n==="replace"&&h!==null?(v(o.has(h),"第 "+(m+1)+" 项的编号不在现有名单或已印版本中，新增行请留空编号"),v(!i.has(h),"编号 "+ke(h)+" 重复，请核对"),f=h,i.add(h)):s++,ee({...c,id:f})}),d=n==="append"?[...e.guests,...l]:l;return v(d.length<=he(r),"共 "+d.length+" 人，当前版本最多 "+he(r)+" 人。未截断或替换名单"),ve({...e,guests:d,next:s,saved:n==="new"?null:e.saved},r)}function Ke(e,t="plain"){v(typeof e=="string"&&e.length<=5e5,"一次最多读取 50 万个字符");let n=e.replace(/^\uFEFF/,"").replace(/\r\n?/g,`
+`).replace(/^\n+|\n+$/g,"");v(n.trim(),"请先粘贴名单");let r=n.includes("	")?"	":n.includes(",")?",":n.includes("，")?"，":null,o=[],i=[],s="",l=!1,d=!1,h=1,c=1;function m(){i.push(s.trim()),s="",d=!1}function f(){m(),(i.length!==1||i[0])&&o.push({line:i,begin:h}),i=[],h=c+1}for(let w=0;w<n.length;w++){let b=n[w];l?b==='"'&&n[w+1]==='"'?(s+='"',w++):b==='"'?(l=!1,d=!0):(s+=b,b===`
+`&&c++):b===`
+`?(f(),c++):b===r?m():b==='"'&&!s?l=!0:(v(!d||/\s/.test(b),"第 "+c+" 行引号后有多余内容"),s+=b),v(i.length<10&&o.length<=501,"表格过大，请检查分隔符或行数")}v(!l,"第 "+h+" 行引号没有闭合"),f();let x=t==="replace",k=x?1:0,g=o[0]?.line||[];if(x&&v(["编号","ID","id"].includes(g[0])&&["姓名","名字"].includes(g[1]),"首行应为 编号、姓名、桌号、称谓。请先导出当前名单作为模板"),x&&v(g.length===4&&["桌号","桌次","桌名"].includes(g[2])&&g[3]==="称谓","请按 编号、姓名、桌号、称谓 的顺序保留表头"),!x&&["编号","ID","id"].includes(g[0])&&["姓名","名字"].includes(g[1]))throw Error("这个表有编号。按编号更新，或删掉第一列再导入");return["姓名","名字"].includes(g[k])&&(g.length===1||/^(桌号|桌名|桌次|桌位)$/.test(g[k+1]))&&o.shift(),v(o.length,"没有宾客行"),o.map(({line:w,begin:b})=>{let[z,X="",ae=""]=w.slice(k);try{v(w.length<=3+k,"列数过多，请核对分隔符"),v(!x||w.length===4,"更新表须完整保留四列，空单元格也需保留");let G=null;return x&&w[0]&&(v(/^\d{1,7}$/.test(w[0])&&Number(w[0])>0,"请填有效编号，新增行请留空编号"),G=Number(w[0])),{id:G,name:T(z??"","name"),table:T(X,"table"),role:T(ae,"role")}}catch(G){throw Error("第 "+b+" 行，"+G.message)}})}var C=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),be='"Figtree", "PingFang SC", "Microsoft YaHei", sans-serif',Rt='"Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif',Vt={wine:["#88273b","#af7941","#78263d"],leaves:["#17544f","#507862","#276056"],type:["#171d28","#20232a","#242833"]},zt=document.createElement("canvas"),pt=zt.getContext("2d"),pe=new Map;function ut(e,t,n,r){let o=[r,n,e].join("|");if(!pe.has(o)){pt.font=r+" 100px "+n;let i=pt.measureText(e);pe.size>4e3&&pe.clear(),pe.set(o,Math.max(i.width,2*i.actualBoundingBoxLeft+i.width,2*i.actualBoundingBoxRight-i.width,1)/100)}return pe.get(o)*t}function ft(){pe.clear()}function tt(e,t){let{w:n,h:r,theme:o,serial:i}=e.design,s=o==="type"?be:Rt,l=t.role,d=t.table+(i?(t.table?"     ·     ":"")+"#"+ke(t.id):""),h=[l,e.title].filter(Boolean).join("   /   ");function c(g,w,b,z,X,ae,G){let se=Math.floor(Math.min(w,b/ut(g,1,z,X))*10)/10;return{txt:g,sz:se,wt:X,f:z,w:ut(g,se,z,X),small:!!g&&se<ae,key:G}}let m=o==="type"?[.835,.827,.842]:[.716,.64,.624],f=c(t.name,Math.min(r*(d&&h?.315:.36),n*.264),n*m[0],s,700,39,"姓名"),x=c(d,Math.min(r*.113,n*.081),n*m[1],be,600,24,"桌号"),k=c(h,Math.min(r*.083,n*.061),n*m[2],be,550,22,"下款");return{main:f,id:x,label:k,small:[f,x,k].filter(g=>g.small).map(g=>g.key)}}function et(e,t,n,r,o=0){return e.txt?'<text x="'+t+'" y="'+(n+e.sz*.35)+'" text-anchor="middle" xml:space="preserve" font-family="'+C(e.f)+'" font-weight="'+e.wt+'" font-size="'+e.sz+'" fill="'+r+'" letter-spacing="'+o+'">'+C(e.txt)+"</text>":""}function ue(e,t,n,r,o="#a68d61",i=1.7,s=""){return'<path d="M'+e+" "+t+"L"+n+" "+r+'" fill="none" stroke="'+o+'" stroke-width="'+i+'" '+s+"/>"}var E=(e,t,n,r,o,i="")=>'<rect x="'+e+'" y="'+t+'" width="'+n+'" height="'+r+'" fill="'+o+'" '+i+"/>";function qt(e,t,n){let r='<g fill="none" stroke="'+e+'" stroke-width="1.95" stroke-linecap="round">';if(n==="wine"){r+='<path d="M20 127Q66 111 83 64Q92 38 119 11 M53 107Q60 86 43 56M86 56Q114 60 128 42M41 116Q69 123 90 113"/>';for(let[o,i,s,l]of[[43,55,.86,-12],[87,74,.67,9],[113,31,.5,33],[73,108,.45,-12]]){r+='<g transform="translate('+o+" "+i+") rotate("+l+") scale("+s+')" stroke-width="1.2" fill="'+t+'">';for(let d=0;d<5;d++)r+='<path d="M0 0Q-19 -16 -8 -25Q0 -21 7 -25Q21 -16 0 0" transform="rotate('+d*72+')" stroke="'+t+'"/>';r+='<circle r="4.3" fill="#ffebcf"/><path d="M0 -10V10M-10 0H10M-7 -7L7 7M7 -7L-7 7" stroke="#ffebcf"/></g>'}r+='<circle cx="126" cy="43" r="5" fill="'+e+'"/><circle cx="42" cy="81" r="3" fill="'+e+'"/>'}else{r+='<path d="M15 136Q62 121 112 10M49 107Q33 78 35 53M75 75Q113 68 135 55M64 92Q66 72 57 38"/>';for(let[o,i,s,l]of[[34,86,.57,-22],[56,49,.63,4],[92,49,.92,-9],[90,72,.81,40],[73,98,.86,67],[46,118,.7,93]])r+='<g transform="translate('+o+" "+i+") rotate("+l+") scale("+s+')"><path d="M0 0Q-16 -22 2 -51 Q19 -19 0 0Z" stroke="'+t+'" fill="'+t+'"/><path d="M0 0L2 -36" stroke="#eff6e4" stroke-width="1.5"/></g>'}return r+"</g>"}function Oe(e,t){let{w:n,h:r,theme:o}=e.design,[i,s,l]=Vt[o],d=tt(e,t),h=Math.min(n,r),c=h*.06,m=h*.013,f="",x=.491*r;if(o!=="type"){f=E(c,c,n-2*c,r-2*c,"none",'stroke="'+s+'" stroke-width="1.7"');let k=Math.min(r/640,n/1200);for(let g=0;g<2;g++){let w=g?"translate("+n+" "+r+") rotate(180)":"";f+='<g transform="'+w+'"><g transform="translate('+(c+3)+" "+(c+2)+") scale("+k+')">'+qt(s,l,o)+"</g></g>"}for(let g of[c,n-c])for(let w of[c,r-c]){let b=g===c?1:-1,z=w===c?1:-1;f+='<g transform="translate('+g+" "+w+") scale("+b+" "+z+')"><path fill="none" stroke="'+s+'" stroke-width="1.6" d="M0 12H12V0M0 18H18V0"/></g>'}if(d.id.txt){let g=d.id.w*.5+h*.045;if(n*.5-g-n*.064>c+142*k)for(let w of[-1,1])f+=ue(n*.5+w*g,r*.202,n*.5+w*(g+n*.064),r*.202,s,1.8)}}else f=E(n*.077,r*.105,n*.846,2.8,i)+E(n*.077,r*.886,n*.846,1.7,i),x=r*.495;return!d.label.txt&&d.id.txt&&(x=.562*r),!d.id.txt&&d.label.txt&&(x=.448*r),f+et(d.id,n/2,r*(o==="type"?.228:.202),i)+et(d.main,n/2,x,l)+et(d.label,n/2,r*(o==="type"?.778:.808),l)}function mt(e,t,n="both",r=!1){let o=e.design,i=o.w,s=o.h,l=s*(o.kind==="flat"?1:2)+(o.kind==="tent"?o.base+o.flap:0),d=Oe(e,t),h="#657075",c=r?"#efebe1":"white",m=E(0,0,i,l,r?"#fffdf6":"white");if(o.kind!=="flat"&&(m+='<g transform="translate('+i+" "+s+') rotate(180)">'+d+"</g>"),m+='<g transform="translate(0 '+(o.kind==="flat"?0:s)+')">'+d+"</g>",o.kind==="tent"){m+=E(0,l-o.flap,i,o.flap,c);let f=(x,k,g)=>'<text x="'+i/2+'" y="'+k+'" text-anchor="middle" font-size="'+g+'" font-family="'+C(be)+'" fill="#697272">'+x+"</text>";r&&(m+=f("底边 "+S(o.base)+" mm",s*2+o.base/2+10,Math.min(i*.049,36))),m+=f("粘  贴  面",l-o.flap*.37,Math.min(26,o.flap*.37))}if(o.marks&&(m+=E(0,0,i,l,"none",'stroke="'+h+'" stroke-width="'+(r?2:1)+'"'),o.kind!=="flat"))for(let f of o.kind==="tent"?[s,s*2,l-o.flap]:[s])m+=ue(0,f,i,f,r?"#ad6531":"#71757a",r?2.5:1.1,'stroke-dasharray="12 9"');return m}var Me=(e,t,n,r="")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+e+" "+t+'" '+r+">"+n+"</svg>";function nt(e,t){let n=A(e.design);return Me(n.w,n.h,mt(e,t,"both",!0),'class="paper-card" role="img" aria-label="单张展开预览"')}var N=(e,t)=>e.map(n=>n*t),ye=(e,t)=>e.map((n,r)=>n+t[r]),gt=(e,t,n)=>"matrix("+[...e,...t,...n].map(r=>r.toFixed(7)).join(" ")+")";function rt(e,t,n=26){let r=e.design,{w:o,h:i}=r,s=r.kind==="flat"?0:r.kind==="tent"?r.base:i*.69,l=Math.sqrt(i*i-s*s/4),d=n*Math.PI/180,h=.314,c=[Math.cos(d),Math.sin(d)*Math.sin(h)],m=[Math.sin(d),-Math.cos(d)*Math.sin(h)],f=[0,-Math.cos(h)],x=(P,Y,K)=>ye(ye(N(c,P),N(m,Y)),N(f,K)),k=x(-o/2,0,l),g=x(o/2,0,l),w=(P,Y=1)=>x(Y*o/2,P*s/2,0),b=[k,g,w(1),w(1,-1),w(-1),w(-1,-1)],z=b.map(P=>P[0]),X=b.map(P=>P[1]),ae=Math.min(...z),G=Math.max(...z),se=Math.min(...X),ht=Math.max(...X),le=Math.min(812/(G-ae),392/(ht-se),881/o,475/i),Z=Math.cos(d)>=0?-1:1,ct=Z<0?1:-1,q='<defs><filter id="soft" x="-35%" y="-80%" width="180%" height="390%"><feGaussianBlur stdDeviation="13"/></filter><filter id="pin" x="-25%" y="-90%" width="162%" height="320%"><feGaussianBlur stdDeviation="3.4"/></filter><linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf8"/><stop offset=".67" stop-color="#fffaf1"/><stop offset="1" stop-color="#e4d8c6"/></linearGradient><linearGradient id="innerFelt" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#5a3827"/><stop offset=".83" stop-color="#ad8463"/><stop offset="1" stop-color="#846549"/></linearGradient></defs>';q+='<g transform="translate('+(500-(G+ae)*le/2)+" "+(267-(ht+se)*le/2)+')">';let Lt=w(Z,-1),It=w(Z,1),At=[Lt,It,ye(w(-Z,1),[50,26]),ye(w(-Z,-1),[62,26])].map(P=>N(P,le).join(",")).join(" ");q+='<polygon points="'+At+'" fill="#442e24" opacity=".28" filter="url(#soft)" stroke="#4c3325" stroke-width="27"/>';for(let P of[-1,1]){let Y=N(w(P,-1),le),K=N(w(P,1),le);q+='<path d="M'+Y.join(" ")+" L"+K.join(" ")+'" stroke="#281508" opacity=".4" stroke-width="9" filter="url(#pin)"/>'}if(q+='<g transform="scale('+le+')">',r.kind==="tent"&&(q+='<polygon points="'+[w(1,-1),w(1),w(-1),w(-1,-1)].map(P=>P.join(",")).join(" ")+'" fill="#8b6d57"/>'),r.kind==="flat")q+='<g transform="'+gt(N(c,ct),[0,Math.cos(h)],ct===1?k:g)+'">'+E(0,0,o,i,"url(#ivory)")+Oe(e,t)+"</g>";else for(let P of[-Z,Z]){let Y=P===-1?k:g,K=N(c,-P),Qe=N(ye(N(m,P*s/2),N(f,-l)),1/i),Ue=K[0]*Qe[1]-K[1]*Qe[0]>0,Dt=Ue?Oe(e,t):"";q+='<g transform="'+gt(K,Qe,Y)+'">'+E(0,0,o,i,Ue?"url(#ivory)":"url(#innerFelt)",'stroke="'+(Ue?"#d3bfa2":"#a88563")+'" stroke-width="1.7"')+Dt+"</g>"}return q+=ue(k[0],k[1],g[0],g[1],"#fffefb",2.3),q+="</g></g>",Me(1e3,550,q,'role="img" aria-label="'+C("折好后的 "+t.name+" "+t.table)+'"')}function wt(e,t){return Me(e.design.w,e.design.h,Oe(e,t),'aria-hidden="true"')}function Ne(e,t,n,r=0,o=!1){let i=e.design,s=A(i),{W:l,H:d,per:h}=s;v(h>0,"纸上放不下，请更改尺寸");let c=E(0,0,l,d,"white"),m=t.slice(n*h,n*h+h);for(let[f,x]of m.entries()){let{x:k,y:g}=Ze(s,f);c+='<g transform="translate('+k+" "+g+')">'+mt(e,x)+"</g>",!o&&x.id===r&&(c+=E(k-3,g-3,s.w+6,s.h+6,"none",'stroke="#af482d" stroke-width="8"'))}return Me(l,d,c,o?'width="'+S(l)+'mm" height="'+S(d)+'mm"':'role="img" aria-label="第 '+(n+1)+' 页"')}function _t(e,t){let n=(t-1e3)*.5,r=(e-1e3)*.5,o='<g fill="#202327" font-family="'+C(be)+'" font-size="40" text-anchor="middle">';o+='<text x="'+e/2+'" y="'+(n-218)+'" font-size="59" font-weight="700">席签台   /   纸张校准</text>',o+='<text x="'+e/2+'" y="'+(n-115)+'">按线条中心测量，长宽都应为 100 mm。</text>',o+=E(r,n,1e3,1e3,"none",'stroke="#202327" stroke-width="1.6"');for(let i=0;i<=100;i++){let s=i%10===0?64:i%5===0?41:22;o+=ue(r+i*10,n,r+i*10,n+s,"#202327",1.3)+ue(r,n+i*10,r+s,n+i*10,"#202327",1.3)}return o+='<text x="'+e/2+'" y="'+(n+447)+'" font-size="72" font-weight="600">100 × 100 mm</text><text x="'+e/2+'" y="'+(n+557)+'">横向与纵向分别核对</text>',o+=ue(r,n+700,r+1e3,n+700,"#474a50",1.1,'stroke-dasharray="12 9"'),o+='<text x="'+e/2+'" y="'+(n+810)+'">虚线为折线示意</text>',o+='<text x="'+e/2+'" y="'+(n+1178)+'">选择匹配纸型，按实际大小或 100% 打印。</text><text x="'+e/2+'" y="'+(n+1251)+'">关闭适应页面、页眉和页脚。偏差过大请调整后再试。</text></g>',Me(e,t,o,'width="'+S(e)+'mm" height="'+S(t)+'mm"')}function Ee(e,t,n=!1){let r=A(e.design);n||(v(r.per>0,"放不下这张卡，请调整纸型、尺寸或边距"),v(t.length,"没有选中要打印的宾客"));let o=n?1:Math.ceil(t.length/r.per);return{W:r.W,H:r.H,content:Array.from({length:o},(i,s)=>n?_t(r.W,r.H):Ne(e,t,s,0,!0))}}function vt({W:e,H:t,content:n}){let r=document.getElementById("printSpec");r&&r.remove();let o=document.getElementById("printOut");o||(o=document.createElement("section"),o.id="printOut",document.body.append(o));let i=document.createElement("style");i.id="printSpec";let s=S(e)+"mm "+S(t)+"mm";i.textContent="@page{size:"+s+";margin:0}#printOut{display:none}@media print{html,body{margin:0!important;padding:0!important;overflow:visible!important;background:white!important;height:auto!important;width:auto!important;min-height:0!important;min-width:0!important;display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}body>:not(#printOut){display:none!important}#printOut{display:block!important;margin:0!important;padding:0!important}#printOut>article{position:relative;display:block;width:"+S(e-4)+"mm;height:"+S(t-6)+"mm;overflow:visible;break-inside:avoid;break-after:page;page-break-after:always;margin:0;padding:0;background:white;border:none;box-shadow:none}#printOut>article:last-child{break-after:auto;page-break-after:auto}#printOut>article>svg{position:absolute;left:0;top:0;width:"+S(e)+"mm;height:"+S(t)+"mm;max-width:none!important;max-height:none!important;overflow:hidden;display:block}}",document.head.append(i),o.innerHTML=n.map(l=>"<article>"+l+"</article>").join("")}function ot(){document.getElementById("printOut")?.remove(),document.getElementById("printSpec")?.remove()}var a=e=>document.getElementById(e),at=document.querySelector("main"),_=de,{idText:O,check:kt,mm:H}=We,yt={added:"新增",removed:"撤下",changed:"改动",same:"一致",pending:"未印"},fe=()=>matchMedia("(max-width:725px)").matches;var Be=he(!1),p=De(),M=5,Q=!0,F="all",B="folded",Pe="guests",L=27,y,R=[],Re=null,xt,Ve=0,je=null,re=null,bt=0;function u(e,t,n="click"){a(e)["on"+n]=t}var it=!1;function Te(e,t){let n=a(e);if(!it){n.innerHTML=t;return}let r=document.createElement("template");r.innerHTML=t;function o(s,l){if(s.nodeType!==l.nodeType||s.nodeName!==l.nodeName||s.id!==l.id){s.replaceWith(l.cloneNode(!0));return}if(s.nodeType===3){s.data!==l.data&&(s.data=l.data);return}if(s.attributes&&l.attributes){for(let d of[...s.attributes])l.hasAttribute(d.name)||s.removeAttribute(d.name);for(let d of l.attributes)s.getAttribute(d.name)!==d.value&&s.setAttribute(d.name,d.value);s.nodeName==="INPUT"&&s!==document.activeElement&&s.value!==l.value&&(s.value=l.value)}i(s,l)}function i(s,l){let d=[...s.childNodes],h=[...l.childNodes];for(let c=0;c<Math.max(d.length,h.length);c++)d[c]?h[c]?o(d[c],h[c]):d[c].remove():s.append(h[c].cloneNode(!0))}i(n,r.content)}function Mt(e,t,n){e.addEventListener("click",r=>{let o=r.target.closest("["+t+"]");o&&e.contains(o)&&n(o.getAttribute(t),o)})}function J(e){clearTimeout(xt),a("toast").textContent=e,a("toast").hidden=!1,xt=setTimeout(()=>a("toast").hidden=!0,3300)}function Se(e,t){e.forEach(n=>a(n).setAttribute("aria-pressed",String(n===t)))}function V(e){return y.all.find(t=>t.row.id===e)}function ge(e,t,n="",r="",o=72,i=""){return"<label>"+t+'<input name="'+e+'" id="'+e+'" maxlength="'+o+'" autocomplete="off" value="'+C(n)+'" placeholder="'+C(r)+'" '+i+"></label>"}function Ct(e,t=""){return'<div class="trio">'+ge(t+"name","姓名",e.name,"必填",96)+ge(t+"table","桌号",e.table,"如 01 桌",36)+ge(t+"role","称谓",e.role,"选填",80)+"</div>"}var $=(e,t,n="",r="")=>'<button id="'+e+'" class="'+n+'" type="button" '+r+">"+t+"</button>",oe=(e,t="")=>'<div class="info '+t+'">'+e+"</div>",j=e=>'<p class="tip">'+e+"</p>",jt=(e,t=yt[e])=>'<span class="tag '+e+'">'+t+"</span>";function U(e,{message:t="",id:n=M,example:r=Q,clear:o=!1,keep:i=!1,reset:s=!1}={}){let l=structuredClone(p),d=e(l),h=ve(d||l,!1);JSON.stringify(h)===JSON.stringify(p)&&r===Q||(R.push({d:p,selected:M,demoState:Q,filter:F,mode:B,panel:Pe,q:a("query").value}),R.length>28&&R.shift(),p=h,bt++,Q=r,M=n,o&&(a("query").value="",F="all"),s&&(L=27,B="folded",Pe="guests"),i||Le(),t&&J(t))}function Qt(){if(!R.length){a("undo").disabled=!0;return}let e=R.pop();p=e.d,bt++,M=e.selected,Q=e.demoState,F=e.filter,B=e.mode,Pe=e.panel,a("query").value=e.q,Le(),qe(),J("已撤销")}function Bt(e,t=!1){U(()=>e,{id:t?5:e.guests[0]?.id??0,example:t,clear:!0,reset:!0})}function ie(){a("dialog").open&&a("dialog").close(),Re=null,Ve++,a("warning").textContent=""}function I(e,t,n="",r=null,o=null,i=!1){let s=++Ve,l=a("dialog"),d=l.open;l.className=i?"wide":"",a("heading").textContent=e,a("inner").innerHTML=t,a("inner").scrollTop=0,a("ok").textContent=n,a("ok").hidden=!n,a("ok").disabled=!1,a("ok").classList.remove("danger"),a("cancel").textContent=n?"取消":"关闭",a("warning").textContent="",Re=r,d||l.showModal(),o&&o();let h=a("inner").querySelector("[autofocus]");return h&&!fe()?h.focus({preventScroll:!0}):a("close").focus({preventScroll:!0}),s}function Ut(e){a("warning").textContent=e?.message||String(e)}u("close",ie);u("cancel",ie);u("dialog",e=>{e.preventDefault(),ie()},"cancel");u("form",e=>{if(e.preventDefault(),!Re||a("ok").disabled)return;let t=Ve;try{let n=Re(new FormData(a("form")));t===Ve&&n!==!1&&ie()}catch(n){Ut(n)}},"submit");u("undo",Qt);function ze(){let e=F==="diff"?y.updates:F==="sameName"?y.repeats:y.current,t=a("query").value.trim().toLowerCase();return t?e.filter(n=>[n.row.name,n.row.table,n.row.role,O(n.row.id),n.old?.table||"",n.old?.name||""].some(r=>r.toLowerCase().includes(t))):e}function st(){a("total").textContent=p.guests.length,Se(["all","diff","sameName"],F),a("all").textContent="全部 "+y.current.length,a("diff").textContent="变动 "+(p.saved?y.updates.length:0),a("diff").disabled=!p.saved,a("sameName").textContent="同名 "+y.repeats.length;let e=a("people").scrollTop,t=ze();Te("people",t.length?t.map(n=>{let r=n.row,o=r.id===M,i=F==="sameName"?"编号 "+O(r.id):n.status==="same"||n.status==="pending"?n.duplicate?"同名":"":yt[n.status];return'<button type="button" class="person" data-guest="'+r.id+'" aria-current="'+o+'" id="g'+r.id+'"><span class="nr">'+O(r.id)+"</span><strong>"+C(r.name)+'</strong><span class="state '+(i?"tag ":"")+(i==="同名"?"duplicate":n.status)+'">'+i+'</span><span class="table">'+C([r.table||"未填桌号",r.role].filter(Boolean).join(" · "))+"</span></button>"}).join(""):'<div class="empty">'+(a("query").value?"没有符合的宾客":F==="diff"?"没有待核对的变动":F==="sameName"?"没有同名宾客":"请先添加或粘贴名单")+(p.guests.length?$("resetFilter","显示全部"):"")+"</div>"),a("people").scrollTop=e,a("resetFilter")&&u("resetFilter",()=>Fe("all",!0))}function qe(){let e=a("g"+M),t=a("people");if(!e||!t.offsetHeight)return;let n=e.getBoundingClientRect(),r=t.getBoundingClientRect();n.top<r.top?t.scrollTop-=r.top-n.top+5:n.bottom>r.bottom&&(t.scrollTop+=n.bottom-r.bottom+5)}function me(e,t=!0){Pe=e,at.dataset.panel=e,Se(["guestsTab","designTab"],e==="design"?"designTab":"guestsTab"),t&&fe()&&a(e==="design"?"designBox":"listBox").scrollIntoView({block:"start"})}function He(e,t=!1,n=!1){V(e)&&(M=e,t&&V(e).status==="removed"&&B==="page"&&(B="folded"),D(),dt(),Gt(),n&&a("g"+e)?.focus({preventScroll:!0}),t&&fe()&&at.scrollIntoView({block:"start"}))}function Gt(){for(let e of document.querySelectorAll(".person[aria-current=true]"))e.setAttribute("aria-current","false");a("g"+M)?.setAttribute("aria-current","true"),qe()}function Fe(e,t=!1){e==="diff"&&!p.saved&&(e="all"),F=e,t&&(a("query").value=""),st();let n=ze();n.length&&!n.some(r=>r.row.id===M)?He(n[0].row.id):(D(),dt(),qe())}Mt(a("people"),"data-guest",(e,t)=>He(Number(e),!0,!fe()));for(let e of["all","diff","sameName"])u(e,()=>Fe(e,!0));u("query",()=>Fe(F),"input");u("guestsTab",()=>me("guests"));u("designTab",()=>me("design"));function lt(){let e=V(M),t=a("stage"),n=A(p.design),r=e?.status==="removed",o=r?p.saved:p,i=e?.row,s=o.design,l="",d="",h="",c=Math.ceil(p.guests.length/n.per),m=ze(),f=m.indexOf(e),x=Math.floor(y.current.indexOf(e)/n.per),k=i?"#"+O(i.id)+"　"+i.name+(i.table?"　·　"+i.table:""):"暂无席签",g=f<=0,w=f<0||f+1>=m.length;if(!i)l='<div class="empty">粘贴名单或添加宾客，预览席签。</div>';else if(B==="page")n.per?r?l='<div class="empty">已撤下的席签不会出现在整张纸里。</div>':(l=Ne(p,p.guests,x,i.id),d=s.paper+" "+te(n.dir),h="全部名单 · "+n.per+" 张 / 页",k="第 "+(x+1)+" / "+c+" 页",g=x===0,w=x+1>=c):l='<div class="empty">当前尺寸放不下，试试换纸张或减小尺寸。</div>';else{let b=B==="folded"&&s.kind!=="flat";l=b?rt(o,i,L):nt(o,i),d=H(s.w)+" × "+H(b?s.h:A(s).h)+" mm",h=r?"已撤下":b?"左右拖动查看":s.marks?s.kind==="flat"?"实线裁切":"实线裁 · 虚线折":"隐藏裁线"}t.dataset.mode=B==="folded"&&s.kind==="flat"?"flat":B,a("art").innerHTML=l,a("ruler").textContent=d,a("previewStatus").textContent=(Q&&fe()?"示例 · ":"")+h,a("position").textContent=k,a("prev").disabled=g,a("next").disabled=w}function D(){cancelAnimationFrame(je),re=null;let t=(V(M)?.status==="removed"?p.saved.design:p.design).kind==="flat";t&&B==="folded"&&(B="flat"),a("folded").disabled=t,Se(["folded","flat","page"],B),a("turn").hidden=t||B!=="folded"||!M,a("turn").querySelector("span").textContent=Math.cos(L*Math.PI/180)<0?"看正面":"看背面",lt()}for(let e of["folded","flat","page"])u(e,()=>{B=e,D()});function Pt(e){let t=L,n=performance.now();if(cancelAnimationFrame(je),matchMedia("(prefers-reduced-motion:reduce)").matches){L=e,D();return}function r(o){let i=Math.max(0,Math.min(1,(o-n)/510));L=t+(e-t)*i*i*(3-2*i),i<1?(lt(),je=requestAnimationFrame(r)):(L=e%360,D())}je=requestAnimationFrame(r)}u("turn",()=>Pt(L+180));u("stage",e=>{e.button!==0||e.currentTarget.dataset.mode!=="folded"||!M||(cancelAnimationFrame(je),e.currentTarget.setPointerCapture(e.pointerId),re={id:e.pointerId,x:e.clientX,r:L})},"pointerdown");u("stage",e=>{re?.id===e.pointerId&&(L=(re.r+(e.clientX-re.x)*240/Math.max(170,e.currentTarget.clientWidth))%360,lt())},"pointermove");for(let e of["pointerup","pointercancel"])u("stage",t=>{re?.id===t.pointerId&&(re=null,Math.abs(Math.cos(L*Math.PI/180))<.12?Pt(L+15):D())},e);for(let[e,t]of[["next",1],["prev",-1]])u(e,()=>{let n=B==="page"?y.current:ze(),r=n.findIndex(o=>o.row.id===M);if(B==="page"){let o=A(p.design).per;r=(Math.floor(r/o)+t)*o}else r+=t;n[r]&&He(n[r].row.id)});function $t(e){let{row:t,old:n,keys:r,style:o,status:i}=e;return i==="pending"?"首次制作，尚未记录已印版本":i==="added"?"已印版本里没有这位宾客":i==="same"?"与已印版本一致":i==="removed"?"已从当前名单撤下，不会补印":(o?["版式或宴席名称有变"]:[]).concat(r.map(s=>W[s]+" <del>"+C(n[s]||"空")+"</del> "+_.arrowRight+" <strong>"+C(t[s]||"空")+"</strong>")).join("　")}function Jt(e){let t=V(e);if(t?.old){if(t.status==="removed"&&p.guests.length>=Be){J("已达人数上限，请先留出名额");return}U(n=>{let r=n.guests.findIndex(o=>o.id===e);if(r>=0)n.guests[r]={...t.old};else{let o=p.saved.guests.findIndex(i=>i.id===e);n.guests.splice(Math.min(o,n.guests.length),0,{...t.old})}},{clear:!0,message:"已还原这位宾客的资料"})}}function dt(){let e=V(M);if(!e){a("edit").innerHTML='<div class="empty">从一份宾客名单开始。'+$("firstPaste",_.clipboardPaste+"粘贴名单","soft")+"</div>",u("firstPaste",()=>Tt("new"));return}let{row:t,status:n,old:r,duplicate:o}=e,i=n==="removed",s='<div class="edTop"><h2>席签 <span class="no">#'+O(t.id)+"</span>"+jt(n)+"</h2>"+(i?"":$("remove",_.trash2+"撤下"))+"</div>",l='<div class="edEnd"><div class="before">'+$t(e)+'</div><div class="actionsRow">'+(r&&(i||e.keys.length)?$("recover",_.rotateCcw+"还原资料","outline"):"")+(i?"":$("only",_.printer+"印这一张","outline"))+"</div></div>",d=o?'<div id="dupe">'+_.copyPlus+"同名宾客 "+y.current.filter(h=>h.row.name===t.name).length+" 位。"+$("twins","按编号核对")+"</div>":"";if(Te("edit",s+(i?'<p class="info">'+C([t.name,t.table,t.role].filter(Boolean).join(" · "))+"</p>":Ct(t))+l+d),a("twins")&&u("twins",()=>{a("query").value=t.name,Fe("sameName"),me("guests")}),a("recover")&&u("recover",()=>Jt(t.id)),!i){u("remove",()=>Zt(t.id)),u("only",()=>_e("one"));for(let h of["name","table","role"])u(h,c=>{let m=c.target.value;a("undo").disabled=!R.length&&t[h]===m;try{let f={...t,[h]:T(m,h)};B==="folded"&&(a("art").innerHTML=rt(p,f,L)),B==="flat"&&(a("art").innerHTML=nt(p,f))}catch{}},"input"),u(h,c=>Xt(h,c.currentTarget.value),"change"),u(h,c=>{c.key==="Enter"&&!c.isComposing?c.target.blur():c.key==="Escape"&&(c.target.value=t[h],a("undo").disabled=!R.length,D(),c.target.blur())},"keydown")}}function Xt(e,t){let n=V(M);if(!n||n.row[e]===t){a("undo").disabled=!R.length,D();return}try{let r=T(t,e);if(r===n.row[e]){a(e).value=r,a("undo").disabled=!R.length,D();return}U(o=>{o.guests.find(i=>i.id===n.row.id)[e]=r},{keep:!0}),a("live").textContent="已更新"+W[e],Le("edited")}catch(r){a(e).value=n.row[e],a("undo").disabled=!R.length,D(),J(r.message)}}function Zt(e){let t=V(e);I("撤下这张席签",oe("#"+O(e)+"　"+C(t.row.name)+"　"+C(t.row.table))+j(t.old?"将列入撤下清单，不会进入补印页。可从改动记录恢复。":"从当前名单移除，可撤销。"),"确认撤下",()=>{let n=p.guests.findIndex(r=>r.id===e);U(r=>{r.guests.splice(n,1)},{id:t.old?e:p.guests[n+1]?.id??p.guests[n-1]?.id??0,message:"已撤下"}),t.old&&Fe("diff",!0)})}u("add",()=>{if(p.guests.length>=Be){J("当前版本最多 "+Be+" 位宾客");return}I("添加宾客",Ct({name:"",table:V(M)?.row.table??"",role:""},"new_")+j("将分配独立编号 #"+O(p.next)+"，同名也会单独保留。"),"添加",e=>{let t=ee({id:p.next,name:e.get("new_name"),table:e.get("new_table"),role:e.get("new_role")});U(n=>{n.guests.push(t),n.next++},{id:t.id,clear:!0}),He(t.id,!0)},()=>a("new_name").focus())});u("event",()=>{I("宴席名称",ge("nowTitle","印在每张席签底部",p.title,"留空则省略",72)+j("更改名称会影响整套卡面，已记录的所有席签都会列入补印。"),"保存",e=>{let t=T(e.get("nowTitle"),"title");t!==p.title&&U(n=>{n.title=t})})});u("project",()=>I("新建一场宴席",ge("newTitle","宴席名称","","选填，可稍后补充",72)+j("新建会清空当前名单和已印版本。可在本页撤销。"),"新建",e=>Bt(Ie(T(e.get("newTitle"),"title")))));u("demo",()=>I("恢复演示名单",j("将替换当前名单与纸样。在本页内可撤销。"),"恢复示例",()=>Bt(De(),!0)));function Tt(e){let t="",n="每行一位。直接从电子表格复制三列，或用逗号分隔。可只填姓名。";I("导入宾客名单",'<label>处理方式<select id="method"><option value="new">用新名单替换</option><option value="append">追加到现有名单</option>'+t+'</select></label><div class="mini"><label for="source" id="columns">姓名　桌号　称谓</label>'+$("fillExample","试填示例","soft")+'</div><textarea id="source" autocomplete="off" spellcheck="false" rows="7" placeholder="顾南　01 桌　主持人"></textarea><div id="analysis" aria-live="polite"></div><p class="tip" id="pasteGuide"></p>'+ge("pasteTitle","宴席名称（选填）",Q?"":p.title,"留空不印",72),"导入",()=>{let{v:o,k:i}=r(),s=o.guests[i==="append"?p.guests.length:0]?.id??0;U(()=>o,{clear:!0,example:i==="append"?Q:!1,id:s,reset:!0,message:"已导入，共 "+o.guests.length+" 人"}),fe()&&at.scrollIntoView({block:"start"})},()=>{let o=a("source"),i=a("method");i.value=e;function s(){let l=i.value;a("columns").textContent=l==="replace"?"编号　姓名　桌号　称谓":"姓名　桌号　称谓",a("pasteGuide").textContent=l==="replace"?"请从「文件」导出名单作为模板。每行四列，新增行留空编号。未提供的旧编号将从名单移除。":n+(l==="new"?" 将清空已印基准，按新名单重新编号。":" 逐行分配新编号并保留同名。"),a("pasteTitle").parentElement.hidden=l!=="new",a("warning").textContent="";let d=a("analysis");if(!o.value.trim()){d.innerHTML=j("当前版本每份名单最多 "+Be+" 人");return}try{let{v:h}=r(),c=xe(h),m=p.guests.filter(f=>!h.guests.some(x=>x.id===f.id));d.innerHTML=oe("导入后共 <b>"+h.guests.length+"</b> 人"+(c.repeats.length?"，其中 "+c.repeats.length+" 人同名，均保留":"")+(l==="replace"?"。本次移除 "+m.length+" 行"+(p.saved?"，对照已印版需补印 "+c.dirty.length+" 张":""):""))}catch(h){d.innerHTML=oe(C(h.message),"danger")}}u("method",s,"change"),u("source",s,"input"),u("fillExample",()=>{if(o.value.trim()){a("warning").textContent="请先清空输入框，避免覆盖粘贴的数据。";return}o.value=i.value==="replace"?["编号	姓名	桌号	称谓",...p.guests.map(l=>[O(l.id),l.name,l.table,l.role].join("	"))].join(`
+`):`姓名	桌号	称谓
+夏然	01 桌	制片人
+季宁	02 桌	
+夏然	02 桌	嘉宾`,s()}),s()});function r(){let o=a("method").value,i=Ye(p,Ke(a("source").value,o),o,!1);return o==="new"&&(i.title=T(a("pasteTitle").value,"title")),{v:i,k:o}}}u("paste",()=>Tt(Q||!p.guests.length?"new":"append"));var ne={w:["卡面宽",450,3750],h:["卡面高",230,2300],base:["三角底宽",150,1500],flap:["粘贴面宽",60,180],margin:["纸张边距",40,250],gap:["卡片间距",10,160]};function St(){let e=p.design,t=A(e);Se(["kindFold","kindTent","kindFlat"],"kind"+e.kind[0].toUpperCase()+e.kind.slice(1)),Se(["wine","leaves","type"],e.theme),a("paper").value=e.paper,a("dir").value=e.dir,a("marks").checked=e.marks,a("serial").checked=e.serial;for(let r in ne)a(r).value=H(e[r]),a(r).closest("label").hidden=["base","flap"].includes(r)&&e.kind!=="tent";let n=[];t.per>0?(n.push("<strong>"+e.paper+" "+te(t.dir)+"　每页 "+t.per+" 张</strong><p>展开 "+H(t.w)+" × "+H(t.h)+" mm，"+t.cols+" 列 × "+t.rows+" 行</p>"),e.kind==="tent"&&n.push(j("折好高度约 "+(Math.sqrt(e.h*e.h-e.base*e.base/4)/10).toFixed(1)+" mm。底边折到内侧，粘贴面向上固定。"))):n.push('<strong class="problem">当前纸张放不下</strong><p>展开需 '+H(t.w)+" × "+H(t.h)+" mm。可印区域 "+H(t.W-2*e.margin)+" × "+H(t.H-2*e.margin)+" mm。</p>"),t.shift&&n.push($("best","用"+te(t.best)+"，每页 "+t.bestPer+" 张 "+_.arrowRight)),Te("yield",n.join("")),a("best")&&u("best",()=>Ce("dir","auto"))}function Ce(e,t){try{if(p.design[e]===t)return;let n=p.design.kind,r=we({...p.design,[e]:t});e==="kind"&&n==="flat"&&t!=="flat"&&(B="folded"),U(o=>{o.design=r},{keep:!0}),Le("style")}catch(n){J(n.message),St()}}function Yt(){a("themes").innerHTML=[["wine","梅影"],["leaves","青竹"],["type","素黑"]].map(([e,t])=>{let n={title:"",design:{...ce(),theme:e}};return $(e,wt(n,{name:"席签",id:1,table:"",role:""})+"<span>"+t+"</span>")}).join("");for(let e of["wine","leaves","type"])u(e,()=>Ce("theme",e));for(let[e,t]of[["kindFold","fold"],["kindTent","tent"],["kindFlat","flat"]])u(e,()=>Ce("kind",t));for(let e of["paper","dir","marks","serial"])u(e,t=>Ce(e,t.target.type==="checkbox"?t.target.checked:t.target.value),"change");for(let[e,t]of[["sizes",["w","h","base","flap"]],["margins",["margin","gap"]]]){a(e).innerHTML=t.map(n=>"<label>"+ne[n][0]+'<span class="unit"><input id="'+n+'" type="text" inputmode="decimal" maxlength="6" autocomplete="off" title="'+ne[n][1]/10+"–"+ne[n][2]/10+' mm"><em>mm</em></span></label>').join("");for(let n of t)u(n,r=>{try{let o=Xe(r.target.value,ne[n][1],ne[n][2],ne[n][0]);r.target.value=H(o),Ce(n,o)}catch(o){r.target.value=H(p.design[n]),J(o.message)}},"change"),u(n,r=>{r.key==="Enter"&&r.target.blur(),r.key==="Escape"&&(r.target.value=H(p.design[n]),r.target.blur())},"keydown")}u("resetDesign",()=>{B="folded",L=27,U(e=>{e.design=ce()},{message:"已还原纸样设置"}),D()})}function Ht(){if(!p.saved){I("还没有已印版本",j("印好并核对全部席签后，点「记录已印版本」。以后换桌、改名、增减宾客都会在这里对照。"));return}let e=r=>r?'<span><span class="nm">'+C(r.name)+'</span><span class="meta">'+C([r.table||"未填桌号",r.role].filter(Boolean).join(" · "))+"</span></span>":'<span class="meta">无</span>',n=y.updates.map(r=>'<button type="button" data-jump="'+r.row.id+'"><span>#'+O(r.row.id)+"</span>"+e(r.old)+_.arrowRight+e(r.status==="removed"?null:r.row)+jt(r.status)+"</button>").join("");I("从已印版到当前名单",oe("改动 "+y.changed+" 张，新增 "+y.newCount+" 张，撤下 "+y.withdrawn.length+" 张。"+(y.style?"卡面、折法或名称有变，需重印整套。":""))+(n?j("左侧为原资料，右侧为当前资料。选择一行查看详情。")+'<div class="changes">'+n+"</div>":j("当前与已印版本一致。")),y.dirty.length?"补印 "+y.dirty.length+" 张":"",()=>(_e("patch"),!1),()=>n&&Mt(a("inner").querySelector(".changes"),"data-jump",r=>{ie(),me("guests",!1),F="diff",a("query").value="",st(),He(Number(r),!0)}),!0)}u("diffTab",Ht);function Kt(){if(!p.guests.length){J("请先添加宾客");return}let e="把当前 "+p.guests.length+" 位宾客和卡面作为后续补印的对照依据。";I("记录为已印版本",oe(e)+j("请先核对实际印好的卡片。导出或取消打印都不会自动标记为已印。只在本页保留，刷新或关闭后清空。")+'<label class="tick"><input type="checkbox" id="checked">已核对整套席签和撤下清单</label>',"记录",()=>{kt(a("checked").checked,"请先核对整套席签。"),U(t=>{Ae(t)},{id:p.guests.some(t=>t.id===M)?M:p.guests[0].id,clear:!0,message:"已记录，此后将与这个版本比对"})})}u("history",Kt);function Wt(){let e=A(p.design),t=p.guests.length,n=y.dirty.length,r='<b><span class="num">'+t+"</span> 张席签"+(e.per?"　"+Math.ceil(t/e.per)+" 张纸":"")+"</b>",o='<span class="divider"></span>';p.saved?o+='<button id="diffDetails" type="button">补印 '+n+" 张　·　撤下 "+y.withdrawn.length+" 张 "+_.chevronRight+"</button>":o+="<span>印好后可记录本次版本</span>",Te("scope",r+o),a("diffDetails")&&u("diffDetails",Ht),Te("patch",_.printer+(p.saved?"仅补印 "+n+" 张":"全部打印")),a("patch").disabled=!n||!e.per,a("history").disabled=!t,a("printTop").disabled=!t&&!!p.saved,a("printMobile").disabled=a("printTop").disabled,a("live").textContent=t+" 位宾客"+(p.saved?"，补印 "+n+" 张，撤下 "+y.withdrawn.length+" 张":"")}function Ft(e){ie();try{vt(e),window.print()}catch{J("无法打开打印窗口。请在电脑浏览器打开。"),ot()}}window.addEventListener("afterprint",ot);function en(){let e=A(p.design);I("校准打印尺寸",oe(p.design.paper+" "+te(e.dir)+"，1 张测试纸。")+j("按实际大小或 100% 打印。关闭自动适应、页眉页脚，边距选无。用尺沿实线中心测量宽和高，均应为 100 mm。")+j("本页提供对照，不会自动补偿打印机的走纸误差。"),"打开校准页",()=>(Ft(Ee(p,[],!0)),!1))}u("measure",en);function _e(e="all"){let t=A(p.design),n=p.design;if(!p.guests.length){I("还没有宾客",j("请先粘贴名单或添加一位宾客。"));return}if(!t.per){I("当前纸型放不下席签",j("请尝试较小的卡面、较大的纸张或自动方向。纸样设置中可查看可印区域。"),"调整纸样",()=>(ie(),me("design"),!1));return}let r=V(M),o={all:p.guests,patch:p.saved?y.dirty.map(d=>d.row):[],one:r&&r.status!=="removed"?[r.row]:[]},i=Object.entries({all:"全部席签",patch:"仅补印变动",one:"只印所选编号 #"+O(M)}).filter(([d])=>o[d].length);o[e]?.length||(e="all");function s(){let d=a("range").value,h=o[d],c=h.filter(k=>tt(p,k).small.length),m=Math.ceil(h.length/t.per),f=[];c.length&&f.push(c.length+" 张有较小文字，请先试印。编号 "+c.slice(0,5).map(k=>O(k.id)).join("、")+(c.length>5?" 等":"")),p.saved&&y.withdrawn.length&&f.push("另有 "+y.withdrawn.length+" 张应撤下，不计入本次打印。"),n.kind!=="flat"&&f.push("单面打印。上半张已旋转 180°，沿虚线向背面折。".replace("沿虚线",n.marks?"沿虚线":"按尺寸")),n.marks||f.push("已隐藏裁切和折叠线。"),n.kind==="tent"&&f.push("下方连续折出底面与粘贴面，粘贴面贴到背面内侧。");let x=h.length+" 张席签 · "+m+" 张纸";a("sheetProof").innerHTML="<div>"+Ne(p,h,0)+'</div><div class="group"><p class="checkHead"><strong>'+x+"</strong></p>"+j(n.paper+" "+te(t.dir)+"，每页 "+t.per+" 张。展开尺寸 "+H(t.w)+" × "+H(t.h)+" mm。")+j("首张纸预览"+(m>1?"，整套见系统打印窗口。":"。"))+(f.length?oe(f.join(" "),"danger"):"")+"</div>",a("names").innerHTML="<summary>核对本次编号与桌号</summary><p>"+h.map(k=>"#"+O(k.id)+"　"+C(k.name)+"　"+C(k.table)).join("<br>")+"</p>"}let l=i.map(([d,h])=>'<option value="'+d+'">'+h+"　"+o[d].length+" 张</option>").join("");I("打印 / 存为 PDF",'<label>打印范围<select id="range">'+l+'</select></label><div id="sheetProof" class="sheetProof"></div><details id="names"></details>'+j("保持纸型和方向一致。边距选无，缩放选实际大小或 100%，关闭页眉页脚。要留 PDF，请在系统窗口选择另存为 PDF。核对纸样后再手动记录已印版本。"),"打开打印窗口",()=>{let d=o[a("range").value];return kt(d?.length,"还没有选中宾客"),Ft(Ee(p,d)),!1},()=>{a("range").value=e,s(),u("range",s,"change")},!0)}u("patch",()=>_e(p.saved?"patch":"all"));for(let e of["printTop","printMobile"])u(e,()=>_e());u("help",()=>{I("席签台用法","<h3>把名单变成桌上的席签</h3>"+j("先点「粘贴名单」粘贴姓名、桌号、称谓三列。也能每行只填姓名。同名会保留，选「同名」按编号核对。点击顶栏宴席名称，可在所有卡面上显示同一行文字。")+"<h3>看清成品尺寸</h3>"+j("卡面高指展开时单面的高度。立起后会略低。对折纸样上半面旋转 180°。三角立卡还需底面和粘贴面。单面适合插架。打印前按卡槽实测尺寸留空隙。先印校准尺，再试印一张。长名字、异体字或符号请检查系统字体能否显示。")+"<h3>临时换桌</h3>"+j("核对纸质名单后，点「记录已印版本」。之后修改某人的桌号或增减来宾，可在改动记录对比，撤下的席签不补印。改版式、卡面尺寸、编号显示或宴席名称会影响全套。改纸型、方向、边距不会让已印席签重计。")+"<h3>关于名单</h3>"+j("本页最多 "+Be+" 人。输入只在本机处理，不自动保存。打印和导出的文件可能包含个人信息，请妥善保管。关闭或刷新页面会丢失更改。")+"<details><summary>版本 1.0 · 字体与图标许可</summary><p>"+C(`Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) Figtree-Italic[wght].ttf: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Lucide
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+fflate
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`)+"</p></details>")});function Le(e=""){y=xe(p),V(M)||(M=p.guests[0]?.id??y.withdrawn[0]?.row.id??0),F==="diff"&&!p.saved&&(F="all"),a("title").textContent=p.title||"设置宴席名称",a("example").hidden=!Q,a("undo").disabled=!R.length,it=!!e;try{me(Pe,!1),st(),D(),dt(),Wt(),St()}finally{it=!1}}location.protocol!=="https:"&&(a("offline").hidden=!0);Yt();Le();qe();document.fonts.ready.then(()=>{ft(),D()});document.documentElement.dataset.ready="yes";document.documentElement.dataset.edition="free";})();
+</script></body></html>
